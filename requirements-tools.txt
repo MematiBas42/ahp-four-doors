@@ -1,0 +1,4 @@
+# only for tools/make_audio.py and tools/mix_audio.py (also needs ffmpeg on PATH)
+numpy
+scipy
+pillow

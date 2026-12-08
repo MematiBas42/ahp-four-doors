@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Presenter — ME341</title>
+<style>
+  body { margin: 0; background: #111; color: #eee; font: 400 22px/1.45 'Inter Tight', Arial, sans-serif; display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
+  header { display: flex; gap: 28px; align-items: baseline; padding: 16px 26px; background: #1b1b1b; font-family: 'JetBrains Mono', monospace; }
+  #clock { font-size: 44px; color: #F0903F; } #pos { font-size: 22px; color: #aaa; } #who { margin-left: auto; color: #46C2B8; }
+  main { padding: 22px 30px; overflow: auto; font-size: 30px; line-height: 1.5; }
+  footer { padding: 14px 30px; background: #1b1b1b; color: #999; font-size: 20px; }
+  footer b { color: #ddd; }
+  .hint { font: 13px monospace; color: #666; padding: 4px 30px; }
+</style></head>
+<body>
+<header><span id="clock">0:00</span><span id="pos">—</span><span id="who"></span></header>
+<main id="note">Waiting for the deck window… (press → there once)</main>
+<footer>Next: <b id="next"></b><div class="hint">→ / Space next · ← back · R reset timer — keys here control the deck</div></footer>
+<script>
+  const ch = new BroadcastChannel('me341-deck');
+  let t0 = Date.now();
+  ch.onmessage = (m) => { const d = m.data; if (d.type !== 'state') return;
+    document.getElementById('pos').textContent = `scene ${d.i} / ${d.n - 1} · beat ${d.beat} · ${d.title}`;
+    document.getElementById('who').textContent = d.speaker || '';
+    document.getElementById('note').textContent = d.note || '';
+    document.getElementById('next').textContent = d.nextNote || ''; };
+  ch.postMessage({ type: 'hello' });
+  setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); document.getElementById('clock').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }, 250);
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); ch.postMessage({ type: 'cmd', cmd: 'next' }); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); ch.postMessage({ type: 'cmd', cmd: 'back' }); }
+    if (e.key === 'r' || e.key === 'R') t0 = Date.now();
+  });
+</script>
+</body></html>

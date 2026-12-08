@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Doors — choosing a first job with AHP · ME341</title>
+<link rel="stylesheet" href="engine/deck.css">
+</head>
+<body>
+<div id="stage" data-hud="dark">
+  <div id="scenes"></div>
+  <div id="grain"></div>
+  <div id="vignette"></div>
+  <div id="steps"></div>
+  <div id="hud">
+    <span id="hud-n">00 / 06</span>
+    <span id="hud-bar"></span>
+    <span id="hud-src"></span>
+  </div>
+</div>
+<div id="notes"></div>
+<div id="gate">Click or press → to start · F fullscreen · N notes · P presenter · M mute</div>
+
+<!-- GSAP 3.13.0 (GreenSock Standard "No Charge" License, https://gsap.com/standard-license) is loaded from a CDN, not vendored. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js" integrity="sha384-JCMGAgtMgo/19ttIm8BSnUFxOA5KAxaKT7jZdTDtaL0df8+CHKRo9XFCmhsvUlXG" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js" integrity="sha384-ZdcNM4JVCcTz+LG7hy3tkzchm/ljdYJcwthjW8G4vqAXApMm4ve+3ByX+RfrAlFt" crossorigin="anonymous"></script>
+<script>gsap.registerPlugin(CustomEase, MotionPathPlugin);</script>
+<script src="data/numbers.js"></script>
+<script src="engine/audio.js"></script>
+<script src="engine/deck.js"></script>
+<script src="engine/kit.js"></script>
+<script src="engine/art.js"></script>
+<!-- SCENES -->
+<script src="scenes/s00_doors.js"></script>
+<script src="scenes/s01_tree.js"></script>
+<script src="scenes/s02_tug.js"></script>
+<script src="scenes/s03_iterate.js"></script>
+<script src="scenes/s04_alarm.js"></script>
+<script src="scenes/s05_pour.js"></script>
+<script src="scenes/s06_end.js"></script>
+<!-- /SCENES -->
+<script>
+  document.fonts.ready.then(() => {
+    Deck.start();
+    const gate = document.getElementById('gate');
+    const hide = () => gate.classList.add('off');
+    addEventListener('keydown', hide, { once: true }); addEventListener('click', hide, { once: true });
+  });
+</script>
+</body>
+</html>
